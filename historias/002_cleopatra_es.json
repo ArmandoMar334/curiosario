@@ -1,0 +1,202 @@
+{
+ "id": "002",
+ "lang": "es",
+ "brand": "CURIOSARIO",
+ "tag": "DATO #002",
+ "beats": [
+  {
+   "tag": "[excited]",
+   "text": "Cleopatra vivió más cerca de la llegada a la Luna que de la construcción de la Gran Pirámide.",
+   "head": "MÁS CERCA DE LA LUNA QUE DE LAS PIRÁMIDES",
+   "hl": [
+    "LUNA"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "@pyramid",
+     "👑",
+     "🚀"
+    ],
+    "label": "Cleopatra"
+   }
+  },
+  {
+   "tag": "[curious]",
+   "text": "Suena imposible, pero haz las cuentas.",
+   "head": "HAZ LAS CUENTAS",
+   "hl": [
+    "CUENTAS"
+   ],
+   "bg": "#4CC9F0",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🧮"
+    ]
+   }
+  },
+  {
+   "text": "La Gran Pirámide de Guiza se terminó hacia el año 2560 antes de Cristo.",
+   "head": "LA GRAN PIRÁMIDE",
+   "hl": [
+    "PIRÁMIDE"
+   ],
+   "bg": "#FFB86B",
+   "vis": {
+    "type": "card",
+    "title": "2560 a.C.",
+    "sub": "Gran Pirámide de Guiza, Egipto",
+    "e": "@pyramid",
+    "chips": [
+     "hace más de 4,500 años"
+    ]
+   }
+  },
+  {
+   "text": "Cleopatra murió en el año 30 antes de Cristo. Entre las dos fechas hay más de dos mil quinientos años.",
+   "head": "MÁS DE 2,500 AÑOS DESPUÉS",
+   "hl": [
+    "2,500"
+   ],
+   "bg": "#C3A6FF",
+   "vis": {
+    "type": "timeline",
+    "show": 2,
+    "points": [
+     {
+      "pos": 0,
+      "e": "@pyramid",
+      "year": "2560 a.C.",
+      "label": "Gran Pirámide",
+      "c": "#FFF35C"
+     },
+     {
+      "pos": 0.559,
+      "e": "👑",
+      "year": "30 a.C.",
+      "label": "Cleopatra",
+      "c": "#FF9CC2"
+     },
+     {
+      "pos": 1,
+      "e": "🚀",
+      "year": "1969",
+      "label": "Apolo 11",
+      "c": "#7CF2C9"
+     }
+    ],
+    "gaps": [
+     {
+      "a": 0,
+      "b": 1,
+      "t": "+2,500 años"
+     },
+     {
+      "a": 1,
+      "b": 2,
+      "t": "−2,000 años",
+      "c": "#7CF2C9"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Y de Cleopatra a 1969, cuando el Apolo 11 llegó a la Luna, hay menos de dos mil.",
+   "head": "Y A LA LUNA, MENOS DE 2,000",
+   "hl": [
+    "2,000"
+   ],
+   "bg": "#7CF2C9",
+   "vis": {
+    "type": "timeline",
+    "show": 3,
+    "points": [
+     {
+      "pos": 0,
+      "e": "@pyramid",
+      "year": "2560 a.C.",
+      "label": "Gran Pirámide",
+      "c": "#FFF35C"
+     },
+     {
+      "pos": 0.559,
+      "e": "👑",
+      "year": "30 a.C.",
+      "label": "Cleopatra",
+      "c": "#FF9CC2"
+     },
+     {
+      "pos": 1,
+      "e": "🚀",
+      "year": "1969",
+      "label": "Apolo 11",
+      "c": "#7CF2C9"
+     }
+    ],
+    "gaps": [
+     {
+      "a": 0,
+      "b": 1,
+      "t": "+2,500 años"
+     },
+     {
+      "a": 1,
+      "b": 2,
+      "t": "−2,000 años",
+      "c": "#7CF2C9"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Para ella, las pirámides ya eran más antiguas que lo que para nosotros es el Imperio romano.",
+   "head": "PARA ELLA YA ERAN ANTIGÜEDADES",
+   "hl": [
+    "ANTIGÜEDADES"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "👑",
+     "🏛️"
+    ],
+    "label": "pirámides > Imperio romano"
+   }
+  },
+  {
+   "tag": "[amazed]",
+   "text": "Y hay algo más loco: cuando se construyeron las pirámides, todavía vivían mamuts en una isla del Ártico.",
+   "head": "TODAVÍA HABÍA MAMUTS",
+   "hl": [
+    "MAMUTS"
+   ],
+   "bg": "#4CC9F0",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🦣",
+     "@pyramid"
+    ],
+    "label": "Isla Wrangel, Ártico"
+   }
+  },
+  {
+   "tag": "[excited]",
+   "text": "La historia es más larga de lo que parece. Síguenos para el siguiente dato.",
+   "head": "LA HISTORIA ES MÁS LARGA",
+   "hl": [
+    "LARGA"
+   ],
+   "bg": "#FF6B6B",
+   "vis": {
+    "type": "axolotl",
+    "emoji": [
+     "📜"
+    ]
+   }
+  }
+ ]
+}

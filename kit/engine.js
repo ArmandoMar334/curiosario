@@ -38,7 +38,17 @@ function emojiSprite(e, size) {                          // emoji a color con co
   ring(ink, ir, so, so); ring(ink, ir); ring(white, wr); o.drawImage(base, 0, 0);
   emojiCache[k] = out; return out;
 }
+function customSticker(ctx, e, size) {   // stickers dibujados (no existen como emoji)
+  const s = size / 200; ctx.scale(s, s);
+  if (e === '@pyramid') {
+    sticker(ctx, (c) => { c.beginPath(); c.moveTo(0, -95); c.lineTo(110, 75); c.lineTo(-110, 75); c.closePath(); }, '#F2C46B', { shadow: 10, lw: 9 });
+    ctx.beginPath(); ctx.moveTo(0, -95); ctx.lineTo(110, 75); ctx.lineTo(25, 75); ctx.closePath(); ctx.fillStyle = 'rgba(160,100,30,0.45)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(20,20,20,0.35)'; ctx.lineWidth = 4; for (let i = 1; i < 5; i++) { const yy = -95 + i * 34, hw = 110 * (yy + 95) / 170; ctx.beginPath(); ctx.moveTo(-hw, yy); ctx.lineTo(hw, yy); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(0, -95); ctx.lineTo(110, 75); ctx.lineTo(-110, 75); ctx.closePath(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke();
+  }
+}
 function drawEmoji(ctx, e, x, y, size, rot = 0, sc = 1) {
+  if (e[0] === '@') { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); customSticker(ctx, e, size); ctx.restore(); return; }
   const sp = emojiSprite(e, size); ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc); ctx.drawImage(sp, -sp.width / 2 + 6, -sp.height / 2 + 6); ctx.restore();
 }
 
@@ -176,6 +186,17 @@ function visual(ctx, b, t, cx, cy) {
     ctx.restore();
     if (v.chips) { ctx.font = FONT(52); const ws = v.chips.map(c => ctx.measureText(c).width + 60), gap = 30, tot = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1), sc = Math.min(1, 980 / tot); let x = cx - tot * sc / 2;
       v.chips.forEach((c, i) => { const p = eBack(prog(k, 0.5 + i * 0.3, 0.9 + i * 0.3)); ctx.save(); ctx.translate(x + ws[i] * sc / 2, cy + 330); ctx.scale(sc, sc); chip(ctx, c, 0, 0, p, i % 2 ? '#7CF2C9' : '#FFF35C'); ctx.restore(); x += (ws[i] + gap) * sc; }); }
+  } else if (v.type === 'timeline') {
+    const pts = v.points, x0 = 120, x1 = W - 120, y = cy + 20, show = v.show || pts.length, lp = eOut(prog(k, 0.1, 0.9));
+    ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(lerp(x0, lerp(x0, x1, pts[Math.min(show, pts.length) - 1].pos), lp), y); ctx.stroke();
+    pts.forEach((pt, i) => { if (i >= show) return; const x = lerp(x0, x1, pt.pos), p = eBack(prog(k, 0.3 + i * 0.45, 0.7 + i * 0.45)); if (p <= 0) return;
+      ctx.save(); ctx.translate(x, y); ctx.scale(p, p); ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fillStyle = pt.c || '#fff'; ctx.fill(); ctx.lineWidth = 9; ctx.stroke(); ctx.restore();
+      drawEmoji(ctx, pt.e, x, y - 170, 150, Math.sin(t * 2 + i) * 0.1, p);
+      const cx2 = clamp(x, 170, W - 170); ctx.save(); ctx.translate(cx2, y + 110); ctx.scale(0.82, 0.82); chip(ctx, pt.year, 0, 0, p, pt.c || '#fff'); ctx.restore();
+      ctx.font = FONT(40, 800); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (p > 0.5) ctx.fillText(pt.label, cx2, y + 205); });
+    (v.gaps || []).forEach((g, i) => { if (Math.max(g.a, g.b) >= show) return; const xa = lerp(x0, x1, pts[g.a].pos), xb = lerp(x0, x1, pts[g.b].pos), p = eOut(prog(k, 0.8 + i * 0.5, 1.4 + i * 0.5)); if (p <= 0) return;
+      const yy = y - 330; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(xa, yy + 30); ctx.lineTo(xa, yy); ctx.lineTo(lerp(xa, xb, p), yy); if (p > 0.98) ctx.lineTo(xb, yy + 30); ctx.stroke();
+      if (p > 0.6) { ctx.save(); ctx.translate((xa + xb) / 2, yy - 60); ctx.scale(0.8, 0.8); chip(ctx, g.t, 0, 0, eBack(prog(k, 1.1 + i * 0.5, 1.5 + i * 0.5)), g.c || '#FFF35C'); ctx.restore(); } });
   } else if (v.type === 'bill') {
     bill(ctx, cx, cy - 20, 1.25 * eBack(prog(k, 0.05, 0.6)), t, v.value || '50');
     if (v.emoji) v.emoji.forEach((e, i) => drawEmoji(ctx, e, cx + (i ? 330 : -330), cy + 330, 150, Math.sin(t * 2 + i) * 0.2, eBack(prog(k, 0.5 + i * 0.25, 0.9 + i * 0.25))));
