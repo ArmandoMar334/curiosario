@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Inter Display";font-weight:900;src:url(fonts/InterDisplay-Black.otf)}
+@font-face{font-family:"Inter Display";font-weight:800;src:url(fonts/InterDisplay-ExtraBold.otf)}
+@font-face{font-family:"Inter Display";font-weight:700;src:url(fonts/InterDisplay-Bold.otf)}
+@font-face{font-family:"Noto Color Emoji";src:url(fonts/NotoColorEmoji.ttf)}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="engine.js"></script>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let SPEC = null, enc = null, chunks = [], encErr = null;
+window.setup = async (spec) => { SPEC = spec; await Promise.all(['900','800','700'].map(w => document.fonts.load(w + ' 60px "Inter Display"'))); await document.fonts.load('60px "Noto Color Emoji"', '🧠'); return document.fonts.check('900 60px "Inter Display"'); };
+window.snap = (t) => { window.renderAt(ctx, t, SPEC); return cv.toDataURL('image/jpeg', 0.85); };
+window.startEncoder = (br, gop) => { chunks = []; enc = new VideoEncoder({ output: (c) => { const b = new Uint8Array(c.byteLength); c.copyTo(b); chunks.push(b); }, error: (e) => encErr = String(e) });
+  enc.configure({ codec: 'avc1.640033', width: 1080, height: 1920, bitrate: br, framerate: SPEC.fps, avc: { format: 'annexb' }, latencyMode: 'quality' }); window.gop = gop; };
+const flush = () => { let n = 0; for (const c of chunks) n += c.length; const all = new Uint8Array(n); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; } chunks = []; let s = ''; for (let i = 0; i < all.length; i += 0x8000) s += String.fromCharCode.apply(null, all.subarray(i, i + 0x8000)); return btoa(s); };
+window.renderSpan = async (f0, f1) => { for (let f = f0; f < f1; f++) { window.renderAt(ctx, f / SPEC.fps, SPEC); const vf = new VideoFrame(cv, { timestamp: Math.round(f * 1e6 / SPEC.fps) }); enc.encode(vf, { keyFrame: (f - window.f0) % window.gop === 0 }); vf.close(); if (enc.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 0)); } await enc.flush(); return flush(); };
+window.finishEncoder = async () => { await enc.flush(); enc.close(); return flush(); };
+window.encErr = () => encErr;
+</script></body></html>
