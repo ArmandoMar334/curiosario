@@ -31,15 +31,35 @@ if MODE == 'spec':
         for w in words_of(b['text']): allw.append(dict(w=w, beat=bi))
     voz = sys.argv[4] if len(sys.argv) > 4 else None
     if voz:
-        D = dur(voz); segs = speech_segments(voz, D); speech = sum(b - a for a, b in segs)
-        def at(x):  # x = segundos de habla acumulada -> tiempo real
-            for a, b in segs:
+        D = dur(voz); segs = speech_segments(voz, D)
+        def at(x, sg):
+            for a, b in sg:
                 if x <= b - a: return a + x
                 x -= b - a
-            return segs[-1][1]
-        tot = sum(weight(w['w']) for w in allw); acc = 0
-        for w in allw:
-            wt = weight(w['w']); w['s'] = round(at(speech * acc / tot), 3); w['e'] = round(at(speech * (acc + wt * 0.85) / tot), 3); acc += wt
+            return sg[-1][1]
+        def place(ws, sg):
+            sp = sum(b - a for a, b in sg); tot = sum(weight(w['w']) for w in ws); acc = 0
+            for w in ws:
+                wt = weight(w['w']); w['s'] = round(at(sp * acc / tot, sg), 3); w['e'] = round(at(sp * (acc + wt * 0.85) / tot, sg), 3); acc += wt
+        place(allw, segs)  # primera pasada: proporcional
+        # silencios (huecos entre segmentos de habla)
+        gaps = [(segs[i][1], segs[i + 1][0]) for i in range(len(segs) - 1) if segs[i + 1][0] - segs[i][1] >= 0.28]
+        ends = [i for i, w in enumerate(allw) if re.search(r'[.!?…:]$', w['w']) and i < len(allw) - 1]
+        snaps, used = [], -1
+        for i in ends:
+            pred = (allw[i]['e'] + allw[i + 1]['s']) / 2
+            best = None
+            for gi, (a, b) in enumerate(gaps):
+                if gi <= used: continue
+                d = abs((a + b) / 2 - pred)
+                if d < 3.0 and (best is None or d < best[0]): best = (d, gi)
+            if best: used = best[1]; snaps.append((i, gaps[best[1]]))
+        bounds = [(-1, (0.0, segs[0][0]))] + snaps + [(len(allw) - 1, (segs[-1][1], D))]
+        for k in range(len(bounds) - 1):
+            i0, g0 = bounds[k]; i1, g1 = bounds[k + 1]
+            ws = allw[i0 + 1:i1 + 1]; lo, hi = g0[1], g1[0]
+            sg = [(max(a, lo), min(b, hi)) for a, b in segs if b > lo and a < hi]
+            if ws and sg: place(ws, sg)
         TOTAL = round(D + 1.2, 2)
     else:  # sin voz: ritmo estimado (vista previa)
         rate = story.get('rate', 2.8); t = 0.25
