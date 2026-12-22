@@ -2,7 +2,7 @@
 
 ## Español (Curiosario)
 1. El ajolote regenera partes de su cerebro (hecho: #001, publicado 22 dic)
-2. Cleopatra vivió más cerca de la llegada a la Luna que de la Gran Pirámide (en curso: #002)
+2. Cleopatra vivió más cerca de la llegada a la Luna que de la Gran Pirámide (hecho: #002, programado 22 dic 7 PM)
 3. Hay más árboles en la Tierra (~3 billones) que estrellas en la Vía Láctea
 4. Los mexicas usaban granos de cacao como dinero
 5. Los pulpos tienen tres corazones y sangre azul
