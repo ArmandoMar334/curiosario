@@ -60,6 +60,12 @@ if MODE == 'spec':
             ws = allw[i0 + 1:i1 + 1]; lo, hi = g0[1], g1[0]
             sg = [(max(a, lo), min(b, hi)) for a, b in segs if b > lo and a < hi]
             if ws and sg: place(ws, sg)
+        wj = sys.argv[5] if len(sys.argv) > 5 else None
+        if wj:  # tiempos exactos por palabra que devuelve ElevenLabs (sin etiquetas [..])
+            ew = [x for x in json.load(open(wj)) if not re.match(r'^\[.*\]$', x.get('text', ''))]
+            if len(ew) == len(allw):
+                for w, x in zip(allw, ew): w['s'] = round(x['start'], 3); w['e'] = round(x['end'], 3)
+            else: print(f'aviso: {len(ew)} palabras de ElevenLabs vs {len(allw)} del guion; uso alineación por silencios')
         TOTAL = round(D + 1.2, 2)
     else:  # sin voz: ritmo estimado (vista previa)
         rate = story.get('rate', 2.8); t = 0.25

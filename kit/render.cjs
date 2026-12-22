@@ -8,7 +8,7 @@ async function page(b) { const p = await b.newPage({ viewport: { width: 1080, he
 (async () => {
   if (MODE === 'snap') { const ts = a[2].split(',').map(Number), out = a[3]; fs.mkdirSync(out, { recursive: true }); const b = await launch(), p = await page(b);
     for (const t of ts) { const d = await p.evaluate(t => window.snap(t), t); fs.writeFileSync(path.join(out, `f_${t.toFixed(2).padStart(6,'0')}.jpg`), Buffer.from(d.split(',')[1], 'base64')); } await b.close();
-    if (ts.length > 1) execFileSync('ffmpeg', ['-y', '-v', 'error', '-pattern_type', 'glob', '-i', path.join(out, 'f_*.jpg'), '-vf', `scale=270:480,tile=${Math.min(6, ts.length)}x${Math.ceil(ts.length / 6)}:padding=6`, path.join(out, 'sheet.jpg')]);
+    if (ts.length > 1) execFileSync('ffmpeg', ['-y', '-v', 'error', '-pattern_type', 'glob', '-i', path.join(out, 'f_*.jpg'), '-vf', `scale=270:480,tile=${Math.min(6, ts.length)}x${Math.ceil(ts.length / 6)}:padding=6`, '-frames:v', '1', '-update', '1', path.join(out, 'sheet.jpg')]);
     console.log('snaps listos'); return; }
   const OUT = path.resolve(a[2]), FPS = SPEC.fps, N = Math.round(SPEC.total * FPS), WK = parseInt(opt('workers', '4')), BRs = opt('bitrate', '14M'), br = parseFloat(BRs) * 1e6, per = Math.ceil(N / WK), parts = [], t0 = Date.now();
   await Promise.all([...Array(WK).keys()].map(async (w) => { const f0 = w * per, f1 = Math.min(N, f0 + per); if (f0 >= f1) return;

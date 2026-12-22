@@ -20,3 +20,4 @@ Requisitos: node con playwright-core y @sparticuz/chromium (CHROME=/tmp/chromium
 - Descarga de la voz: elevenlabsusercontent.com está bloqueado aquí; usa el fallback_download_url (storage.googleapis.com) que trae creative_get_flow_run_status.
 - Cada video: 1 historia (8–11 bloques), datos verificados en 2 fuentes que leas tú mismo, 60–85 s. Revisa snaps antes del render. Después de que Metricool copia el video (media en static.metricool.com), puedes quitar el mp4 del repo.
 - Créditos: cada voz cuesta ~350–520 créditos con el descuento actual del conector (sin descuento, el doble). Revisa account_get_usage antes de generar y deja margen para Quiet Mind.
+- La conexión nueva de ElevenLabs (Elevenlabs_MCP) devuelve en creative_get_flow_run_status la lista `words` con el inicio y fin de cada palabra. Guárdala como JSON (solo text/start/end) y pásala a build.py: `python3 kit/build.py HISTORIA PROY spec voz.mp3 voz_words.json` para sincronía exacta.
