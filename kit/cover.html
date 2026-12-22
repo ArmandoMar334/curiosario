@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Inter Display";font-weight:900;src:url(fonts/InterDisplay-Black.otf)}
+@font-face{font-family:"Inter Display";font-weight:800;src:url(fonts/InterDisplay-ExtraBold.otf)}
+@font-face{font-family:"Noto Color Emoji";src:url(fonts/NotoColorEmoji.ttf)}
+html,body{margin:0}</style></head><body><canvas id="c"></canvas>
+<script src="engine.js"></script>
+<script>
+const { axolotl, drawEmoji, sticker, rr, FONT, rgba, rng, INK } = window.CUR;
+function dots(ctx, W, H, col) { ctx.fillStyle = col; ctx.fillRect(0, 0, W, H); ctx.fillStyle = rgba(INK, 0.08); const d = 54; for (let y = 0; y < H + d; y += d) for (let x = 0; x < W + d; x += d) { ctx.beginPath(); ctx.arc(x + ((y / d) % 2) * d / 2, y, 5, 0, Math.PI * 2); ctx.fill(); } }
+function word(ctx, txt, x, y, size, fill) { ctx.font = FONT(size); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.fillStyle = INK; ctx.fillText(txt, x + size * 0.07, y + size * 0.07); ctx.lineWidth = size * 0.11; ctx.strokeStyle = INK; ctx.strokeText(txt, x + size * 0.07, y + size * 0.07);
+  ctx.lineWidth = size * 0.11; ctx.strokeText(txt, x, y); ctx.fillStyle = fill; ctx.fillText(txt, x, y); }
+function pill(ctx, txt, x, y, size, col) { ctx.font = FONT(size); const tw = ctx.measureText(txt).width; ctx.save(); ctx.translate(x, y); ctx.rotate(-0.03);
+  sticker(ctx, c => rr(c, -tw / 2 - size * 0.6, -size * 0.85, tw + size * 1.2, size * 1.7, size * 0.85), col, { shadow: 12, lw: 9 }); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4); ctx.restore(); }
+window.drawBanner = (o) => { const W = 2560, H = 1440, cv = document.getElementById('c'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  dots(ctx, W, H, o.bg || '#FFD23F');
+  // emojis flotantes fuera de la zona segura (se ven en TV/escritorio)
+  const em = ['🧠','🦈','🐙','🪐','🌋','🧬','🍌','🗿','🔭','🦕','🌎','💡','🍫','⚡'], r = rng(5);
+  em.forEach((e, i) => { const side = i % 2 ? 1 : -1; const x = W / 2 + side * (900 + r() * 330), y = 120 + ((i * 97) % 1200); drawEmoji(ctx, e, x, y, 120 + r() * 60, (r() - 0.5) * 0.5); });
+  // zona segura 1546x423 centrada (507..1916 x, 508..931 y)
+  axolotl(ctx, 735, H / 2 - 30, 0.68, 0.4);
+  let fs = 190; ctx.font = FONT(fs); while (ctx.measureText(o.brand).width > 960 && fs > 100) { fs -= 4; ctx.font = FONT(fs); }
+  word(ctx, o.brand, 1405, H / 2 - 60, fs, '#fff');
+  let ps = 60; ctx.font = FONT(ps); while (ctx.measureText(o.tag).width + ps * 1.2 > 960 && ps > 36) { ps -= 2; ctx.font = FONT(ps); }
+  pill(ctx, o.tag, 1405, H / 2 + 115, ps, '#FF9CC2');
+};
+window.drawAvatar = (o) => { const W = 800, cv = document.getElementById('c'); cv.width = W; cv.height = W; const ctx = cv.getContext('2d');
+  dots(ctx, W, W, o.bg || '#FFD23F'); axolotl(ctx, W / 2 - 15, W / 2 - 40, 1.08, 0.4); };
+window.out = () => document.getElementById('c').toDataURL('image/png');
+window.ready = async () => { await document.fonts.load('900 60px "Inter Display"'); await document.fonts.load('60px "Noto Color Emoji"', '🧠'); return true; };
+</script></body></html>

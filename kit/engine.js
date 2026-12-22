@@ -214,6 +214,7 @@ function frame(ctx, t, S, b) {
   sticker(ctx, (c) => rr(c, W - 60 - tw - 56, 118, tw + 56, 70, 35), INK, { shadow: 6, lw: 6 }); ctx.fillStyle = '#FFF35C'; ctx.fillText(S.tag, W - 60 - tw - 28, 155);
 }
 
+window.CUR = { axolotl, drawEmoji, sticker, rr, FONT, rgba, rng, INK };
 window.renderAt = function (ctx, t, S) {
   const bi = Math.max(0, S.beats.findIndex(b => t >= b.s && t < b.e)), b = S.beats[bi] || S.beats[S.beats.length - 1];
   const prev = S.beats[bi - 1];
