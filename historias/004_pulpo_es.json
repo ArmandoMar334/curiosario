@@ -1,0 +1,166 @@
+{
+ "id": "004",
+ "lang": "es",
+ "brand": "CURIOSARIO",
+ "tag": "DATO #004",
+ "beats": [
+  {
+   "tag": "[excited]",
+   "text": "El pulpo tiene tres corazones y sangre azul.",
+   "head": "TRES CORAZONES",
+   "hl": [
+    "CORAZONES"
+   ],
+   "bg": "#4CC9F0",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🐙",
+     "🫀"
+    ],
+    "label": "y sangre azul"
+   }
+  },
+  {
+   "text": "Dos de esos corazones solo bombean sangre a las branquias, para que tome oxígeno.",
+   "head": "DOS PARA LAS BRANQUIAS",
+   "hl": [
+    "BRANQUIAS"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "card",
+    "title": "2 + 1",
+    "sub": "corazones de pulpo",
+    "e": "🫀",
+    "chips": [
+     "2 para las branquias",
+     "1 para el cuerpo"
+    ]
+   }
+  },
+  {
+   "text": "El tercero manda esa sangre con oxígeno al resto del cuerpo.",
+   "head": "UNO PARA TODO EL CUERPO",
+   "hl": [
+    "CUERPO"
+   ],
+   "bg": "#FF9CC2",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🫀",
+     "🐙"
+    ],
+    "label": "corazón principal"
+   }
+  },
+  {
+   "tag": "[amazed]",
+   "text": "Y aquí viene lo raro: cuando nada, ese corazón principal deja de latir.",
+   "head": "SE DETIENE AL NADAR",
+   "hl": [
+    "NADAR"
+   ],
+   "bg": "#C3A6FF",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🐙",
+     "⏸️"
+    ],
+    "label": "al nadar"
+   }
+  },
+  {
+   "text": "Por eso nadar lo agota, y prefiere arrastrarse por el fondo.",
+   "head": "MEJOR SE ARRASTRA",
+   "hl": [
+    "ARRASTRA"
+   ],
+   "bg": "#FFB86B",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🐙",
+     "🪨"
+    ],
+    "label": "se arrastra por el fondo"
+   }
+  },
+  {
+   "tag": "[curious]",
+   "text": "¿Y la sangre azul? Nuestra sangre usa hierro para llevar el oxígeno, y por eso es roja.",
+   "head": "HIERRO = ROJO",
+   "hl": [
+    "ROJO"
+   ],
+   "bg": "#FF6B6B",
+   "vis": {
+    "type": "card",
+    "title": "HIERRO",
+    "sub": "hace roja nuestra sangre",
+    "e": "🩸"
+   }
+  },
+  {
+   "text": "La del pulpo usa cobre, en una proteína llamada hemocianina, y eso la vuelve azul.",
+   "head": "COBRE = AZUL",
+   "hl": [
+    "AZUL"
+   ],
+   "bg": "#4CC9F0",
+   "vis": {
+    "type": "card",
+    "title": "COBRE",
+    "sub": "hemocianina del pulpo",
+    "e": "💙",
+    "chips": [
+     "hierro = rojo",
+     "cobre = azul"
+    ]
+   }
+  },
+  {
+   "text": "Y hay más: dos terceras partes de sus neuronas no están en su cabeza, sino en sus brazos.",
+   "head": "NEURONAS EN LOS BRAZOS",
+   "hl": [
+    "BRAZOS"
+   ],
+   "bg": "#7CF2C9",
+   "vis": {
+    "type": "bars",
+    "unit": "%",
+    "items": [
+     {
+      "label": "CABEZA",
+      "v": 33,
+      "e": "🧠",
+      "c": "#fff"
+     },
+     {
+      "label": "BRAZOS",
+      "v": 67,
+      "e": "🐙",
+      "c": "#FF9CC2"
+     }
+    ]
+   }
+  },
+  {
+   "tag": "[excited]",
+   "text": "Tres corazones, sangre azul y brazos llenos de neuronas. Síguenos para el siguiente dato.",
+   "head": "UN ANIMAL DE OTRO PLANETA",
+   "hl": [
+    "PLANETA"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "axolotl",
+    "emoji": [
+     "🐙"
+    ]
+   }
+  }
+ ]
+}

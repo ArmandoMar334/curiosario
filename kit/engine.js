@@ -162,7 +162,7 @@ function visual(ctx, b, t, cx, cy) {
     const items = v.items, max = Math.max(...items.map(i => i.v)), bw = 230, gap = 120, base = cy + 300, hmax = 560;
     items.forEach((it, i) => { const x = cx + (i - (items.length - 1) / 2) * (bw + gap), p = eOut(prog(k, 0.25 + i * 0.35, 1.2 + i * 0.35)), h = Math.max(24, hmax * it.v / max * p);
       sticker(ctx, (c) => rr(c, x - bw / 2, base - h, bw, h, 22), it.c || '#fff');
-      ctx.fillStyle = INK; ctx.font = FONT(78); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText((it.v * p).toFixed(it.v < 10 && p < 1 ? 1 : 0).replace(/\.0$/, '') + (v.unit || ''), x, base - h - 18);
+      ctx.fillStyle = INK; ctx.font = FONT(78); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText((it.v * p).toFixed(it.v < 10 && p < 1 ? 1 : 0).replace(/\.0$/, '') + (v.unit || ''), x, base - Math.max(h, it.e ? 200 : 0) - 18);
       ctx.font = FONT(44, 800); ctx.textBaseline = 'top'; ctx.fillText(it.label, x, base + 26);
       if (it.e) drawEmoji(ctx, it.e, x, base - Math.max(h, 170) / 2, 120, 0, eBack(prog(k, 0.9 + i * 0.35, 1.3 + i * 0.35))); });
   } else if (v.type === 'counter') {

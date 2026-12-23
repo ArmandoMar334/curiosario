@@ -3,9 +3,9 @@
 ## Español (Curiosario)
 1. El ajolote regenera partes de su cerebro (hecho: #001, publicado 22 dic)
 2. Cleopatra vivió más cerca de la llegada a la Luna que de la Gran Pirámide (hecho: #002, programado 22 dic 7 PM)
-3. Hay más árboles en la Tierra (~3 billones) que estrellas en la Vía Láctea
+3. Hay más árboles en la Tierra (~3 billones) que estrellas en la Vía Láctea (hecho: #003, 23 dic 4 PM)
 4. Los mexicas usaban granos de cacao como dinero
-5. Los pulpos tienen tres corazones y sangre azul
+5. Los pulpos tienen tres corazones y sangre azul (hecho: #004, 23 dic 7 PM)
 6. Un día en Venus dura más que su año
 7. Los tiburones existen desde antes que los árboles
 8. Por qué el chile pica y a las aves no les pica

@@ -1,0 +1,169 @@
+{
+ "id": "003",
+ "lang": "es",
+ "brand": "CURIOSARIO",
+ "tag": "DATO #003",
+ "beats": [
+  {
+   "tag": "[excited]",
+   "text": "En la Tierra hay más árboles que estrellas en toda nuestra galaxia.",
+   "head": "MÁS ÁRBOLES QUE ESTRELLAS",
+   "hl": [
+    "ESTRELLAS"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🌳",
+     "✨",
+     "🌌"
+    ]
+   }
+  },
+  {
+   "tag": "[curious]",
+   "text": "Un equipo de la Universidad de Yale los contó con imágenes de satélite y mediciones en el suelo.",
+   "head": "LOS CONTARON",
+   "hl": [
+    "CONTARON"
+   ],
+   "bg": "#4CC9F0",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🛰️",
+     "🌲"
+    ],
+    "label": "Yale · revista Nature, 2015"
+   }
+  },
+  {
+   "text": "El resultado: unos tres billones de árboles. Un tres con doce ceros.",
+   "head": "3 BILLONES DE ÁRBOLES",
+   "hl": [
+    "3"
+   ],
+   "bg": "#7CF2C9",
+   "vis": {
+    "type": "card",
+    "title": "3 billones",
+    "sub": "3,000,000,000,000 árboles",
+    "e": "🌳",
+    "chips": [
+     "un 3 con 12 ceros"
+    ]
+   }
+  },
+  {
+   "text": "En la Vía Láctea, los astrónomos calculan entre cien mil y cuatrocientos mil millones de estrellas.",
+   "head": "LA VÍA LÁCTEA",
+   "hl": [
+    "LÁCTEA"
+   ],
+   "bg": "#C3A6FF",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🌌"
+    ],
+    "label": "100 a 400 mil millones de estrellas"
+   }
+  },
+  {
+   "text": "Incluso con la cifra más alta, hay más de siete árboles por cada estrella.",
+   "head": "7 ÁRBOLES POR ESTRELLA",
+   "hl": [
+    "7"
+   ],
+   "bg": "#FFB86B",
+   "vis": {
+    "type": "bars",
+    "unit": "",
+    "items": [
+     {
+      "label": "ESTRELLAS",
+      "v": 400,
+      "e": "✨",
+      "c": "#fff"
+     },
+     {
+      "label": "ÁRBOLES",
+      "v": 3040,
+      "e": "🌳",
+      "c": "#7CF2C9"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Y a cada persona del planeta le tocarían unos cuatrocientos veintidós árboles.",
+   "head": "422 POR PERSONA",
+   "hl": [
+    "422"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "card",
+    "title": "422",
+    "sub": "árboles por persona",
+    "e": "🧍",
+    "chips": [
+     "según el mismo estudio"
+    ]
+   }
+  },
+  {
+   "tag": "[serious]",
+   "text": "Pero hay una mala noticia: desde el inicio de la civilización, el número de árboles cayó casi a la mitad.",
+   "head": "CASI LA MITAD",
+   "hl": [
+    "MITAD"
+   ],
+   "bg": "#FF6B6B",
+   "vis": {
+    "type": "counter",
+    "from": 100,
+    "to": 54,
+    "label": "% de árboles que quedan",
+    "years": [
+     "antes",
+     "hoy"
+    ],
+    "at_word": "cayó",
+    "end_word": "mitad"
+   }
+  },
+  {
+   "text": "Y cada año se pierden más de quince mil millones.",
+   "head": "15 MIL MILLONES AL AÑO",
+   "hl": [
+    "15"
+   ],
+   "bg": "#4CC9F0",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🪓",
+     "🌲"
+    ],
+    "label": "cada año"
+   }
+  },
+  {
+   "tag": "[excited]",
+   "text": "Así que la próxima vez que mires el cielo, acuérdate de los árboles. Síguenos para el siguiente dato.",
+   "head": "MIRA LOS ÁRBOLES",
+   "hl": [
+    "ÁRBOLES"
+   ],
+   "bg": "#7CF2C9",
+   "vis": {
+    "type": "axolotl",
+    "emoji": [
+     "🌳"
+    ]
+   }
+  }
+ ]
+}
