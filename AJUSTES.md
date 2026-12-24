@@ -11,4 +11,10 @@
 - El 23 dic subieron 6 videos a YouTube entre Quiet Mind, Curiosario y Curiosarium (10:00, 12:00, 12:00, 16:00, 16:00, 16:00). Los dos siguientes fallaron con el error de cuota diaria de subidas de YouTube ("Video Uploads per day"): el Short de Quiet Mind de las 18:00 y el pulpo de Curiosario de las 19:00 (ese sí salió en Facebook).
 - El límite parece compartido por los tres canales: unas 6 subidas a YouTube por día. YouTube reinicia la cuota a la medianoche del Pacífico (2:00 AM en Chihuahua).
 - Quiet Mind ya tiene 3 Shorts diarios programados el 24 y el 25 (10:00, 16:00, 18:00). Con 2 videos por canal de Curiosario y Curiosarium serían 7 por día.
-- Propuesta en espera del sí de Armando: 1 video diario en YouTube por canal (el segundo solo en Facebook) y reintentar el pulpo y el Short de Quiet Mind en el lugar que queda libre.
+- Armando aprobó el 24 dic: 1 video diario en YouTube por canal (el segundo solo en Facebook).
+
+## 2026-12-24 · REGLA VIGENTE: YouTube 1 video al día por canal
+- Aprobado por Armando el 24 dic. Manda sobre RUTINAS.md y sobre el prompt de la tarea diaria.
+- Cada canal (Curiosario y Curiosarium) sigue con 2 videos al día, pero solo UNO va a YouTube Shorts (el de las 10:00). El de las 16:00 va solo a Facebook Reel (y a TikTok/Instagram cuando estén conectados).
+- Motivo: YouTube deja unas 6 subidas al día en total entre Quiet Mind (3 Shorts diarios), Curiosario y Curiosarium; con 2 por canal serían 7 y la última falla.
+- Si un post de YouTube marca error de cuota, reprográmalo en YouTube para el día siguiente solo si ese día queda en 6 subidas o menos contando Quiet Mind.
