@@ -1,0 +1,150 @@
+{
+ "id": "005",
+ "lang": "es",
+ "brand": "CURIOSARIO",
+ "tag": "DATO #005",
+ "beats": [
+  {
+   "tag": "[excited]",
+   "text": "En Venus, un día dura más que un año.",
+   "head": "UN DÍA MÁS LARGO QUE UN AÑO",
+   "hl": [
+    "AÑO"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "⏳",
+     "☀️"
+    ],
+    "label": "Venus"
+   }
+  },
+  {
+   "text": "Venus tarda unos doscientos veinticinco días terrestres en dar una vuelta completa al Sol. Ese es su año.",
+   "head": "SU AÑO: 225 DÍAS",
+   "hl": [
+    "225"
+   ],
+   "bg": "#FFB86B",
+   "vis": {
+    "type": "card",
+    "title": "225 días",
+    "sub": "una vuelta al Sol",
+    "e": "☀️",
+    "chips": [
+     "1 año en Venus"
+    ]
+   }
+  },
+  {
+   "tag": "[curious]",
+   "text": "Pero girar una vez sobre sí mismo le toma unos doscientos cuarenta y tres días.",
+   "head": "SU GIRO: 243 DÍAS",
+   "hl": [
+    "243"
+   ],
+   "bg": "#C3A6FF",
+   "vis": {
+    "type": "card",
+    "title": "243 días",
+    "sub": "una vuelta sobre sí mismo",
+    "e": "🔄",
+    "chips": [
+     "1 día en Venus"
+    ]
+   }
+  },
+  {
+   "text": "O sea, el planeta termina su año antes de terminar de girar una sola vez.",
+   "head": "EL GIRO GANA",
+   "hl": [
+    "GIRO"
+   ],
+   "bg": "#7CF2C9",
+   "vis": {
+    "type": "bars",
+    "unit": "",
+    "items": [
+     {
+      "label": "AÑO",
+      "v": 225,
+      "e": "☀️",
+      "c": "#fff"
+     },
+     {
+      "label": "GIRO",
+      "v": 243,
+      "e": "🔄",
+      "c": "#FF9CC2"
+     }
+    ]
+   }
+  },
+  {
+   "tag": "[amazed]",
+   "text": "Y hay algo más raro: Venus gira al revés que la Tierra y casi todos los planetas.",
+   "head": "GIRA AL REVÉS",
+   "hl": [
+    "REVÉS"
+   ],
+   "bg": "#4CC9F0",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🔄",
+     "🌍"
+    ],
+    "label": "al revés que la Tierra"
+   }
+  },
+  {
+   "text": "Por eso allá el Sol sale por el oeste y se mete por el este.",
+   "head": "EL SOL SALE POR EL OESTE",
+   "hl": [
+    "OESTE"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🌅",
+     "⬅️"
+    ],
+    "label": "sale por el oeste"
+   }
+  },
+  {
+   "text": "Y aunque Mercurio está más cerca del Sol, Venus es el planeta más caliente del sistema solar: ahí el plomo se derretiría.",
+   "head": "EL MÁS CALIENTE",
+   "hl": [
+    "CALIENTE"
+   ],
+   "bg": "#FF6B6B",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🔥",
+     "🌡️"
+    ],
+    "label": "el plomo se derrite"
+   }
+  },
+  {
+   "tag": "[excited]",
+   "text": "Un día eterno, un Sol al revés y un calor que derrite metal. Síguenos para el siguiente dato.",
+   "head": "UN PLANETA AL REVÉS",
+   "hl": [
+    "REVÉS"
+   ],
+   "bg": "#7CF2C9",
+   "vis": {
+    "type": "axolotl",
+    "emoji": [
+     "🌅"
+    ]
+   }
+  }
+ ]
+}
