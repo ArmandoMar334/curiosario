@@ -1,0 +1,149 @@
+{
+ "id": "006",
+ "lang": "es",
+ "brand": "CURIOSARIO",
+ "tag": "DATO #006",
+ "beats": [
+  {
+   "tag": "[excited]",
+   "text": "Hubo un tiempo en México en que el dinero crecía en los árboles.",
+   "head": "EL DINERO CRECÍA EN LOS ÁRBOLES",
+   "hl": [
+    "ÁRBOLES"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🌳",
+     "💰"
+    ]
+   }
+  },
+  {
+   "tag": "[curious]",
+   "text": "Los mexicas usaban las semillas de cacao como monedas.",
+   "head": "SEMILLAS DE CACAO",
+   "hl": [
+    "CACAO"
+   ],
+   "bg": "#FFB86B",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🫘",
+     "🪙"
+    ],
+    "label": "cacao = dinero"
+   }
+  },
+  {
+   "text": "Con unas treinta semillas podías comprar un conejo.",
+   "head": "30 SEMILLAS = UN CONEJO",
+   "hl": [
+    "30"
+   ],
+   "bg": "#7CF2C9",
+   "vis": {
+    "type": "card",
+    "title": "30 semillas",
+    "sub": "= un conejo",
+    "e": "🐇",
+    "chips": [
+     "en los mercados mexicas"
+    ]
+   }
+  },
+  {
+   "text": "Y en el siglo dieciséis, un guajolote costaba unas cien.",
+   "head": "UN GUAJOLOTE: 100",
+   "hl": [
+    "100"
+   ],
+   "bg": "#C3A6FF",
+   "vis": {
+    "type": "bars",
+    "unit": "",
+    "items": [
+     {
+      "label": "CONEJO",
+      "v": 30,
+      "e": "🐇",
+      "c": "#fff"
+     },
+     {
+      "label": "GUAJOLOTE",
+      "v": 100,
+      "e": "🦃",
+      "c": "#FF9CC2"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Los pueblos sometidos también pagaban tributo en cacao a los gobernantes mexicas.",
+   "head": "TRIBUTO EN CACAO",
+   "hl": [
+    "CACAO"
+   ],
+   "bg": "#4CC9F0",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "👑",
+     "🫘"
+    ],
+    "label": "tributo"
+   }
+  },
+  {
+   "tag": "[amazed]",
+   "text": "Y como era dinero, también había falsificadores.",
+   "head": "HABÍA FALSIFICADORES",
+   "hl": [
+    "FALSIFICADORES"
+   ],
+   "bg": "#FF6B6B",
+   "vis": {
+    "type": "emoji",
+    "e": [
+     "🕵️",
+     "🫘"
+    ]
+   }
+  },
+  {
+   "text": "Vaciaban las semillas y las rellenaban de arena o lodo, para que parecieran reales.",
+   "head": "RELLENAS DE ARENA",
+   "hl": [
+    "ARENA"
+   ],
+   "bg": "#FFD23F",
+   "vis": {
+    "type": "card",
+    "title": "FALSA",
+    "sub": "cacao por fuera, arena por dentro",
+    "e": "🫘",
+    "chips": [
+     "por fuera: cacao",
+     "por dentro: arena"
+    ]
+   }
+  },
+  {
+   "tag": "[excited]",
+   "text": "Así que la próxima vez que comas chocolate, piensa que te estás comiendo dinero. Síguenos para el siguiente dato.",
+   "head": "TE COMES EL DINERO",
+   "hl": [
+    "DINERO"
+   ],
+   "bg": "#7CF2C9",
+   "vis": {
+    "type": "axolotl",
+    "emoji": [
+     "🍫"
+    ]
+   }
+  }
+ ]
+}
